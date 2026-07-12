@@ -50,14 +50,14 @@ Pipeline lengkap untuk **Guard Model** yang berfungsi sebagai filter awal untuk 
 ---
 
 ### 4. `guard_model_export.ipynb`
-Notebook khusus untuk mengkonversi Guard Model (MobileNetV2) dari PyTorch ke TFLite dengan **Post-Training Quantization INT8**.
+Notebook khusus untuk mengkonversi Guard Model (MobileNetV2) dari PyTorch ke TFLite menggunakan **onnx2tf**.
 
 **Pipeline konversi:**
-PyTorch (.pth) -> ONNX -> TensorFlow SavedModel -> TFLite INT8
+PyTorch (.pth) -> ONNX -> TFLite (via onnx2tf)
 
 **Fitur:**
-- Menggunakan 200 gambar kalibrasi dari dataset training untuk quantization
-- Menghasilkan model yang jauh lebih kecil (~2-4 MB vs ~14 MB Float32)
+- Menggunakan 200 gambar kalibrasi dari dataset training
+- Menghasilkan model Float32 dan Float16
 - Verifikasi model hasil konversi (input/output shape, test inferensi)
 
 ---
